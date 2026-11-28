@@ -11,6 +11,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = HeimCoordinator(hass, entry)
     await coordinator.async_start()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+    if entry.options.get("termumeter_key"):
+        from . import termumeter
+        await termumeter.async_setup_entry(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, [Platform.SENSOR])
     entry.async_on_unload(entry.add_update_listener(_async_options_update))
     return True
@@ -23,6 +26,8 @@ async def _async_options_update(hass: HomeAssistant, entry: ConfigEntry) -> None
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if await hass.config_entries.async_unload_platforms(entry, [Platform.SENSOR]):
         coordinator = hass.data[DOMAIN].pop(entry.entry_id)
+        from . import termumeter
+        termumeter.unload(hass, entry)
         await coordinator.async_close()
         return True
     return False
@@ -37,3 +42,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     from homeassistant.helpers.storage import Store
 
     await Store(hass, 1, f"{DOMAIN}.{entry.entry_id}").async_remove()
+    await Store(hass, 1, f"heimenergie_termumeter.{entry.entry_id}").async_remove()

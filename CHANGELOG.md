@@ -1,5 +1,9 @@
 # HeimEnergie Integration – Änderungsprotokoll
 
+## 0.2.6 – TermuMeter
+
+Unter HeimEnergie → Konfigurieren → TermuMeter verbinden den Schlüssel vom Smartphone eingeben. Der Haushaltszähler stellt Register 1.8.0 und das letzte Ableseintervall bereit.
+
 Die Integration befindet sich in der Alpha-Entwicklung. Die angegebenen Versionsnummern beziehen sich auf den Integrationscode; veröffentlichte GitHub-Releases erhalten zusätzlich einen Tag mit führendem `v`.
 
 ## 0.2.5 – Veröffentlichungs- und HACS-Pflege

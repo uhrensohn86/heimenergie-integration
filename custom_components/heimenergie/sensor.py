@@ -177,4 +177,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 and not any(previous.unique_id.startswith(prefix) for prefix in archived_prefixes)):
             registry.async_remove(previous.entity_id)
 
+    if entry.options.get("termumeter_key"):
+        from .termumeter_sensor import HouseholdMeter
+        entities.append(HouseholdMeter(entry))
     async_add_entities(entities)

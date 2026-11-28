@@ -1,4 +1,6 @@
-# HeimEnergie Integration — v0.2.5-alpha (experimentell)
+# HeimEnergie Integration — v0.2.6-alpha (experimentell)
+
+Unter HeimEnergie → Konfigurieren → TermuMeter verbinden den Schlüssel vom Smartphone eingeben. Der Haushaltszähler stellt Register 1.8.0 und das letzte Ableseintervall bereit.
 
 Backend für das [HeimEnergie Dashboard](https://github.com/uhrensohn86/heimenergie-dashboard).
 **Kein Netzbezugszähler erforderlich.** Daten und Gerätekonfiguration bleiben ausschließlich lokal in Home Assistant. Keine Benutzer-YAML, keine manuell zu erstellenden Home-Assistant-Helfer.

@@ -37,14 +37,10 @@
   "options": {
     "step": {
       "init": {
-        "title": "HeimEnergie anpassen",
-        "data": {
-          "devices": "Überwachte Geräte",
-          "power_entities": "Leistungssensoren ohne Geräteeintrag (optional)",
-          "price_entity": "Arbeitspreis-Entität (optional)",
-          "price_fixed": "Ersatz-Arbeitspreis (€/kWh)",
-          "base_monthly": "Monatlicher Grundpreis (€)",
-          "edit_consumers": "Bereits zugeordnete Verbraucher erneut bearbeiten"
+        "title": "HeimEnergie konfigurieren",
+        "menu_options": {
+          "settings": "Geräte und Tarif",
+          "termumeter": "TermuMeter verbinden"
         }
       },
       "consumer": {
@@ -56,12 +52,32 @@
           "consumer_type": "Verbrauchertyp",
           "new_session": "Anderen Verbraucher angeschlossen – neue Messung beginnen"
         }
+      },
+      "settings": {
+        "title": "HeimEnergie anpassen",
+        "data": {
+          "devices": "Überwachte Geräte",
+          "power_entities": "Leistungssensoren ohne Geräteeintrag (optional)",
+          "price_entity": "Arbeitspreis-Entität (optional)",
+          "price_fixed": "Ersatz-Arbeitspreis (€/kWh)",
+          "base_monthly": "Monatlicher Grundpreis (€)",
+          "edit_consumers": "Bereits zugeordnete Verbraucher erneut bearbeiten"
+        }
+      },
+      "termumeter": {
+        "title": "TermuMeter verbinden",
+        "description": "Den Kopplungsschlüssel vom Smartphone einfügen.",
+        "data": {
+          "pairing_key": "Kopplungsschlüssel",
+          "disconnect": "Bestehende Verbindung trennen"
+        }
       }
     },
     "error": {
       "no_power_sensor": "Keine passenden Leistungssensoren gefunden.",
       "missing_consumer": "Bitte einen Verbraucher auswählen oder einen Namen eingeben.",
-      "unknown_consumer_device": "Das ausgewählte Home-Assistant-Gerät wurde nicht gefunden."
+      "unknown_consumer_device": "Das ausgewählte Home-Assistant-Gerät wurde nicht gefunden.",
+      "invalid_key": "Bitte den vollständigen TermuMeter-Kopplungsschlüssel eingeben."
     }
   }
 }

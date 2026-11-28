@@ -5,6 +5,7 @@ an independent meter session. No personal names or entity IDs are in the code.
 """
 from __future__ import annotations
 
+import re
 from uuid import uuid4
 
 import voluptuous as vol
@@ -216,13 +217,36 @@ class HeimEnergyOptionsFlow(_ConsumerSteps, config_entries.OptionsFlow):
     _entry_title = ""
 
     async def async_step_init(self, user_input=None):
+        return self.async_show_menu(step_id="init", menu_options=["settings", "termumeter"])
+
+    async def async_step_termumeter(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            key = user_input.get("pairing_key", "").strip()
+            options = dict(self.config_entry.options)
+            if user_input.get("disconnect"):
+                options.pop("termumeter_key", None)
+            elif re.fullmatch(r"tm_[A-Za-z0-9_-]{43}", key):
+                options["termumeter_key"] = key
+            else:
+                errors["pairing_key"] = "invalid_key"
+            if not errors:
+                return self.async_create_entry(title="", data=options)
+        fields = {vol.Optional("pairing_key"): str}
+        if self.config_entry.options.get("termumeter_key"):
+            fields[vol.Optional("disconnect", default=False)] = bool
+        return self.async_show_form(step_id="termumeter", data_schema=vol.Schema(fields), errors=errors)
+
+    async def async_step_settings(self, user_input=None):
         previous = {**self.config_entry.data, **self.config_entry.options}
         if user_input is not None:
             self._begin(user_input, previous.get("resolved", []))
+            if previous.get("termumeter_key"):
+                self._supplied["termumeter_key"] = previous["termumeter_key"]
             if self._meters:
                 return await self._next_consumer()
             return self.async_show_form(
-                step_id="init", data_schema=schema(user_input),
+                step_id="settings", data_schema=schema(user_input),
                 errors={"base": "no_power_sensor"},
             )
-        return self.async_show_form(step_id="init", data_schema=schema(previous))
+        return self.async_show_form(step_id="settings", data_schema=schema(previous))
