@@ -1,4 +1,6 @@
-# HeimEnergie Integration — v0.2.6-alpha (experimentell)
+# HeimEnergie Integration — v0.2.7-alpha (experimentell)
+
+HeimEnergie speichert geprüfte historische Ablesungen mit dem ursprünglichen Zeitstempel. Beim ersten manuellen Abgleich übernimmt die Integration die vorhandenen Auslesungen des gekoppelten Haushaltszählers. Wiederholte Übertragungen sind möglich.
 
 Unter HeimEnergie → Konfigurieren → TermuMeter verbinden den Schlüssel vom Smartphone eingeben. Der Haushaltszähler stellt Register 1.8.0 und das letzte Ableseintervall bereit.
 

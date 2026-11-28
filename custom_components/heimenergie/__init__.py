@@ -7,6 +7,13 @@ from .const import DOMAIN
 from .coordinator import HeimCoordinator
 
 
+async def async_setup(hass, config):
+    from homeassistant.components import websocket_api
+    from .termumeter_ws import meter_history
+    websocket_api.async_register_command(hass, meter_history)
+    return True
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = HeimCoordinator(hass, entry)
     await coordinator.async_start()
