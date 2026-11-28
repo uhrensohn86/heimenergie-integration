@@ -1,5 +1,9 @@
 # HeimEnergie Integration – Änderungsprotokoll
 
+## 0.2.8 – Stichtage und Verlauf
+
+Monatsvorwerte des gekoppelten Haushaltszählers werden dauerhaft nach Stichtag gespeichert. Die Historie enthält auch den aus einer vorhandenen Ablesedifferenz bestimmbaren Vorstand. Eine spätere direkte Auslesung am selben Zeitpunkt hat Vorrang.
+
 ## 0.2.7 – Haushaltsbilanz
 
 HeimEnergie speichert geprüfte historische Ablesungen mit dem ursprünglichen Zeitstempel. Beim ersten manuellen Abgleich übernimmt die Integration die vorhandenen Auslesungen des gekoppelten Haushaltszählers. Wiederholte Übertragungen sind möglich.

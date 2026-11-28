@@ -38,7 +38,12 @@ def validate(data, last):
     if last and reading != last:
         if reading["meter_id"] != last["meter_id"]:
             raise ValueError("Anderer Haushaltszähler")
-        if reading["reading_id"] <= last["reading_id"] or datetime.fromisoformat(reading["read_at"]) < datetime.fromisoformat(last["read_at"]):
+        if reading["reading_id"] == last["reading_id"]:
+            if (datetime.fromisoformat(reading["read_at"]) != datetime.fromisoformat(last["read_at"])
+                    or Decimal(reading["kwh"]) != Decimal(last["kwh"])):
+                raise ValueError("Widersprüchlicher Stand für dieselbe Auslesung")
+            return reading
+        if reading["reading_id"] < last["reading_id"] or datetime.fromisoformat(reading["read_at"]) < datetime.fromisoformat(last["read_at"]):
             raise ValueError("Veraltete Auslesung")
         if Decimal(reading["kwh"]) < Decimal(last["kwh"]):
             raise ValueError("Zählerstand rückläufig")

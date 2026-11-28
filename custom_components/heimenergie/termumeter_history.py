@@ -25,3 +25,22 @@ def merge(archive, reading, incoming):
             raise ValueError("Widersprüchliche Auslesung")
         result[key] = pair
     return result
+
+
+def merge_monthly(saved, reading, rows):
+    if not isinstance(rows, list) or len(rows) > 64:
+        raise ValueError("Ungültige Monatsregister")
+    result = dict(saved)
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 3:
+            raise ValueError("Ungültiger Stichtag")
+        when, kwh, rid = row
+        point = validate(dict(reading, reading_id=rid, read_at=when, kwh=kwh,
+                              previous_at=None, delta=None), None)
+        date = datetime.fromisoformat(point["read_at"])
+        if date > datetime.fromisoformat(reading["read_at"]):
+            raise ValueError("Stichtag liegt nach der Auslesung")
+        key = str(int(date.timestamp() * 1000000))
+        if key not in result or rid >= result[key][2]:
+            result[key] = [point["read_at"], point["kwh"], rid]
+    return result

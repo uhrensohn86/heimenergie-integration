@@ -7,7 +7,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 
 from .termumeter_reading import validate
-from .termumeter_history import merge
+from .termumeter_history import merge, merge_monthly
 
 DOMAIN = "heimenergie_termumeter"
 
@@ -19,7 +19,7 @@ async def async_setup_entry(hass, entry):
     archive = saved.get("archive", {})
     if reading:
         archive = merge(archive, reading, [])
-    state = {"reading": reading, "archive": archive}
+    state = {"reading": reading, "archive": archive, "monthly": saved.get("monthly", {})}
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = state
     lock = asyncio.Lock()
 
@@ -34,14 +34,16 @@ async def async_setup_entry(hass, entry):
             async with lock:
                 reading = validate(data, state["reading"])
                 archive = merge(state["archive"], reading, data.get("history", []))
-                if reading != state["reading"] or archive != state["archive"]:
-                    saved = {"reading": reading, "archive": archive}
+                monthly = merge_monthly(state["monthly"], reading, data.get("monthly", []))
+                if monthly != state["monthly"] or reading != state["reading"] or archive != state["archive"]:
+                    saved = {"reading": reading, "archive": archive, "monthly": monthly}
                     await store.async_save(saved)
                     state.update(saved)
                     async_dispatcher_send(hass, f"{DOMAIN}_{entry.entry_id}")
         except (ValueError, TypeError, asyncio.IncompleteReadError) as exc:
             return web.json_response({"error": str(exc)}, status=400)
-        return web.json_response({"accepted": reading["reading_id"], "history_count": len(data.get("history", []))})
+        return web.json_response({"accepted": reading["reading_id"], "history_count": len(data.get("history", [])),
+                                  "monthly_count": len(data.get("monthly", []))})
 
     key = entry.options["termumeter_key"]
     webhook.async_register(hass, "heimenergie", entry.title, key, receive,

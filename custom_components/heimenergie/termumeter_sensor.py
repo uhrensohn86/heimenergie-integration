@@ -33,6 +33,7 @@ class HouseholdMeter(SensorEntity):
             self._attr_extra_state_attributes.update(
                 read_at=row["read_at"], previous_at=row["previous_at"],
                 interval_kwh=row["delta"], meter_id=row["meter_id"],
+                monthly_count=len(self.hass.data[DOMAIN][self.entry.entry_id]["monthly"]),
                 history_count=len(self.hass.data[DOMAIN][self.entry.entry_id]["archive"]),
                 reading_id=row["reading_id"]
             )

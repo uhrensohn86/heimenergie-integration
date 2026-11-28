@@ -21,3 +21,8 @@ for invalid in [[first[0], "0", 1], ["2027-11-03T20:59:00+01:00", "9999", 9]]:
     else:
         raise AssertionError("Invalid reading accepted")
 print("Archive migration, backfill, duplicates, conflicts passed")
+from test_he.termumeter_history import merge_monthly
+from test_he.termumeter_reading import validate
+months = merge_monthly({}, latest, [first])
+assert len(merge_monthly(months, latest, [first])) == 1
+assert validate(dict(latest,kwh="6877.5470"), latest)["reading_id"] == 2

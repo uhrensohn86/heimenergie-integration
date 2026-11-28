@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import voluptuous as vol
 
 from homeassistant.auth.permissions.const import POLICY_READ
@@ -23,4 +25,12 @@ def meter_history(hass, connection, msg):
         return
     data = hass.data.get(DOMAIN, {}).get(reg.config_entry_id, {})
     archive = data.get("archive", {})
-    connection.send_result(msg["id"], [archive[k] for k in sorted(archive, key=int)])
+    # Lower priority sources come first. Clients keep the direct reading on a tie.
+    rows = [[t, v, "monthly"] for t, v, _ in data.get("monthly", {}).values()]
+    latest = data.get("reading") or {}
+    if latest.get("previous_at") and latest.get("delta") is not None:
+        previous = Decimal(latest["kwh"]) - Decimal(latest["delta"])
+        if previous >= 0:
+            rows.append([latest["previous_at"], str(previous), "interval"])
+    rows.extend([*archive[k], "reading"] for k in sorted(archive, key=int))
+    connection.send_result(msg["id"], rows)
