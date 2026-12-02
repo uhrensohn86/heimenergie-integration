@@ -14,6 +14,9 @@ async def async_setup(hass, config):
     from .manual_meter import history, mutate
     websocket_api.async_register_command(hass, history)
     websocket_api.async_register_command(hass, mutate)
+    from .tariff_history import history as tariff_history, mutate as tariff_change
+    websocket_api.async_register_command(hass, tariff_history)
+    websocket_api.async_register_command(hass, tariff_change)
     return True
 
 
@@ -27,6 +30,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     else:
         from . import manual_meter
         await manual_meter.setup(hass, entry)
+    from . import tariff_history
+    await tariff_history.setup(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, [Platform.SENSOR])
     entry.async_on_unload(entry.add_update_listener(_async_options_update))
     return True
@@ -43,6 +48,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         termumeter.unload(hass, entry)
         from . import manual_meter
         manual_meter.unload(hass, entry)
+        from . import tariff_history
+        tariff_history.unload(hass, entry)
         await coordinator.async_close()
         return True
     return False
@@ -60,3 +67,5 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await Store(hass, 1, f"heimenergie_termumeter.{entry.entry_id}").async_remove()
     from . import manual_meter
     await manual_meter.remove(hass, entry)
+    from . import tariff_history
+    await tariff_history.remove(hass, entry)

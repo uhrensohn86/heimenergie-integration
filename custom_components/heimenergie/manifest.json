@@ -1,7 +1,7 @@
 {
   "domain": "heimenergie",
   "name": "HeimEnergie",
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.0-alpha.2",
   "config_flow": true,
   "documentation": "https://github.com/uhrensohn86/heimenergie-integration",
   "issue_tracker": "https://github.com/uhrensohn86/heimenergie-integration/issues",
