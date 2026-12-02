@@ -180,4 +180,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     if entry.options.get("termumeter_key"):
         from .termumeter_sensor import HouseholdMeter
         entities.append(HouseholdMeter(entry))
+    else:
+        from .manual_meter import ManualHouseholdMeter
+        entities.append(ManualHouseholdMeter(entry))
     async_add_entities(entities)
